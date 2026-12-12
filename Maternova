@@ -1,0 +1,351 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MomSafe | Maternal Healthcare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff8f8;
+            color: #333;
+        }
+
+        header {
+            background: #e85d75;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .hero {
+            padding: 80px 8%;
+            text-align: center;
+            background: linear-gradient(120deg, #ffe0e6, #fff0f3);
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            color: #d63353;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: #e85d75;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        section {
+            padding: 50px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #d63353;
+            margin-bottom: 30px;
+            font-size: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        .card h3 {
+            color: #e85d75;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        .dashboard {
+            background: #ffe9ed;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .dashboard input {
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .dashboard button {
+            background: #e85d75;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .emergency {
+            background: #fff0f0;
+            text-align: center;
+            border: 2px solid #ffb3b3;
+            border-radius: 15px;
+        }
+
+        footer {
+            background: #d63353;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+                font-size: 13px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>❤️ MomSafe</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#health">Health</a>
+        <a href="#nutrition">Nutrition</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h2>Healthy Mother, Healthy Future</h2>
+
+    <p>
+        AI-powered maternal healthcare support
+        for every mother and every pregnancy.
+    </p>
+
+    <a href="#health" class="btn">Explore Healthcare</a>
+</section>
+
+<section id="health">
+    <h2 class="section-title">Maternal Healthcare Services</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🤰 Pregnancy Care</h3>
+            <p>
+                Access useful pregnancy health information
+                and maternal wellness guidance.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🩺 Health Awareness</h3>
+            <p>
+                Learn about common pregnancy symptoms
+                and important warning signs.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🥗 Nutrition Guidance</h3>
+            <p>
+                Understand healthy food choices
+                during pregnancy.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📅 Checkup Reminders</h3>
+            <p>
+                Remember regular antenatal checkups
+                with healthcare professionals.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Pregnancy Information</h2>
+
+    <div class="dashboard">
+
+        <h3>Pregnancy Week Calculator</h3>
+
+        <p>Enter your last menstrual period date:</p>
+
+        <input type="date" id="periodDate">
+
+        <button onclick="calculateWeeks()">Calculate</button>
+
+        <p id="result"></p>
+
+        <small>
+            This is an educational estimate, not a medical diagnosis.
+        </small>
+
+    </div>
+</section>
+
+<section id="nutrition">
+    <h2 class="section-title">Healthy Pregnancy Tips</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🥦 Balanced Diet</h3>
+            <p>
+                Include fruits, vegetables, protein
+                and iron-rich foods in your diet.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>💧 Stay Hydrated</h3>
+            <p>
+                Drink sufficient water throughout
+                the day.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>😴 Proper Rest</h3>
+            <p>
+                Maintain a healthy sleep routine
+                and take adequate rest.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="emergency">
+    <h2 class="section-title">Emergency Awareness</h2>
+
+    <p>
+        Severe headache, heavy bleeding, difficulty breathing,
+        seizures or severe abdominal pain during pregnancy
+        require immediate medical attention.
+    </p>
+
+    <br>
+
+    <p>
+        Contact your nearest hospital or emergency medical service.
+        In India, call 112 for emergency assistance.
+    </p>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">About MomSafe</h2>
+
+    <div class="card">
+        <h3>Our Mission</h3>
+
+        <p>
+            MomSafe aims to improve maternal healthcare
+            awareness through accessible digital technology
+            and AI-based healthcare support.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2027 MomSafe | Maternal Healthcare Support</p>
+    <p>Healthy Mother, Healthy Future ❤️</p>
+</footer>
+
+<script>
+    function calculateWeeks() {
+
+        const dateInput = document.getElementById("periodDate").value;
+        const result = document.getElementById("result");
+
+        if (!dateInput) {
+            result.innerHTML = "Please select a date.";
+            return;
+        }
+
+        const startDate = new Date(dateInput + "T00:00:00");
+        const today = new Date();
+
+        if (startDate > today) {
+            result.innerHTML = "Please select a valid past date.";
+            return;
+        }
+
+        const days = Math.floor(
+            (today - startDate) / (1000 * 60 * 60 * 24)
+        );
+
+        const weeks = Math.floor(days / 7);
+
+        result.innerHTML =
+            "Estimated pregnancy duration: " +
+            weeks + " weeks.";
+
+    }
+</script>
+
+</body>
+</html>
+```
